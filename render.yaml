@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: lead-scraper-pro
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

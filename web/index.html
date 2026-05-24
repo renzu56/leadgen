@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Scraper Pro – Automatik</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="/eel.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="aero-bg" aria-hidden="true">
+        <span class="blob blob-one"></span>
+        <span class="blob blob-two"></span>
+        <span class="blob blob-three"></span>
+        <span class="glow-ring"></span>
+    </div>
+
+    <main class="app-shell">
+        <section class="hero-panel">
+            <div>
+                <p class="eyebrow">Vollautomatische Extraktion</p>
+                <h1>Lead Scraper Pro</h1>
+            </div>
+            <div class="hero-actions">
+                <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+                <div class="status-pill" id="statusPill">
+                    <span class="status-dot"></span>
+                    <span id="statusText">bereit</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="control-panel glass-card">
+            <div class="control-grid">
+                <label class="field-card platform-field">
+                    <span>🌐 Plattform</span>
+                    <select id="platform">
+                        <option value="instagram" selected>Instagram</option>
+                        <option value="linkedin">LinkedIn Profile</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="x">X / Twitter</option>
+                        <option value="pinterest">Pinterest</option>
+                        <option value="xing">Xing</option>
+                    </select>
+                </label>
+                <label class="field-card">
+                    <span>📍 Ort</span>
+                    <input type="text" id="location" placeholder="Berlin" value="Berlin">
+                </label>
+                <label class="field-card">
+                    <span>🔑 Keyword</span>
+                    <input type="text" id="keyword" placeholder="Friseur" value="Friseur">
+                </label>
+                <label class="field-card small-field">
+                    <span>📄 Seiten</span>
+                    <select id="pages"><option>1</option><option selected>3</option><option>5</option><option>10</option></select>
+                </label>
+                <label class="field-card small-field">
+                    <span>🎯 Filter</span>
+                    <select id="filterStrength"><option value="strict">Streng</option><option value="balanced" selected>Ausgewogen</option><option value="loose">Weit</option></select>
+                </label>
+                <label class="field-card small-field">
+                    <span>👁️ Headless</span>
+                    <select id="headless"><option value="false">Nein (sichtbar)</option><option value="true">Ja (unsichtbar)</option></select>
+                </label>
+            </div>
+
+            <div class="action-dock">
+                <button id="startBtn" class="primary-btn">🚀 START EXTRACTION</button>
+                <button id="favoriteAllBtn" class="ghost-btn">⭐ ALLE FAVORISIEREN</button>
+                <button id="exportBtn" class="ghost-btn">💾 CSV EXPORT</button>
+                <label class="toggle-chip"><input type="checkbox" id="hideDoneCheckbox" checked><span>Erledigte ausblenden</span></label>
+            </div>
+        </section>
+
+
+
+        <section class="settings-panel glass-card" id="settingsPanel" aria-hidden="true">
+            <div class="settings-head">
+                <div>
+                    <p class="eyebrow mini">Settings</p>
+                    <h2>Lead Control</h2>
+                </div>
+                <button id="closeSettingsBtn" class="settings-close" title="Schließen">×</button>
+            </div>
+            <div class="settings-list">
+                <button id="resetBlacklistBtn" class="settings-row danger-row">
+                    <span>Blacklist resetten</span>
+                    <small>löscht erledigte/geöffnete Leads dauerhaft</small>
+                </button>
+                <label class="settings-row switch-row">
+                    <span>Favoriten anzeigen</span>
+                    <small>zeigt nur gespeicherte Favoriten</small>
+                    <input type="checkbox" id="onlyFavoritesCheckbox">
+                </label>
+            </div>
+        </section>
+
+        <section class="loading-panel glass-card" id="loadingPanel">
+            <div class="wii-loader" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="loading-copy">
+                <span id="statusHint">warte auf die nächste Suche</span>
+                <strong id="progressText"></strong>
+            </div>
+            <div id="logPanel" class="log-sink" aria-hidden="true"></div>
+        </section>
+
+        <section class="results-panel glass-card" id="resultsCard" style="display:none;">
+            <div class="panel-head">
+                <h2 id="resultsTitle">Gefundene Instagram Profile</h2>
+                <div id="statsContainer" class="stats"></div>
+            </div>
+            <div class="table-wrap">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Profil</th>
+                            <th>Relevanz</th>
+                            <th>KI-Bewertung</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
